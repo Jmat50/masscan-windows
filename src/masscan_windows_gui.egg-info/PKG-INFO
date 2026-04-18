@@ -1,0 +1,96 @@
+Metadata-Version: 2.4
+Name: masscan-windows-gui
+Version: 0.1.0
+Summary: Windows-friendly PySide6 desktop frontend for Masscan
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: PySide6<7,>=6.7
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+
+# Masscan Windows GUI
+
+This project turns the upstream `masscan` scanner into a Windows-first desktop application built with Python and Qt (`PySide6`).
+
+The desktop app focuses on:
+
+- a friendlier workflow for the most common Masscan settings
+- dropdown-driven presets for ports, rates, wait time, scan profiles, and output format
+- command preview before launch
+- live process log output
+- live result parsing when using `ndjson`
+- save/load scan profiles as JSON
+
+## Project Layout
+
+- `src/masscan_windows/`: Python application source
+- `upstream-reference/`: cloned upstream Masscan source for reference and Windows backend builds
+
+## How It Works
+
+This is a GUI frontend around the real Masscan engine. The Python app launches `masscan.exe`, builds the command-line from form inputs, and renders results in a friendlier desktop UI.
+
+That approach keeps the original scanner behavior while making the Windows experience easier to use and extend.
+
+## Backend Requirement
+
+You still need a Masscan executable available on disk. The app will try to auto-detect one in:
+
+- `upstream-reference/bin/masscan.exe`
+- `upstream-reference/bin/masscan`
+- your `PATH`
+
+If you do not already have `masscan.exe`, build it from the upstream source in `upstream-reference/`.
+
+### Building The Backend On Windows
+
+The upstream project includes a Visual Studio solution in:
+
+- `upstream-reference/vs10/masscan.sln`
+
+Open that solution in Visual Studio and build the project, or use MSBuild from a Developer Command Prompt.
+
+This workspace also includes a MinGW-based build path that works with the upstream `Makefile`.
+
+## One-Command Build
+
+From the project root, run:
+
+```powershell
+.\build.ps1
+```
+
+That script will:
+
+- install Python dependencies
+- build `upstream-reference/bin/masscan.exe`
+- run Masscan self-test
+- run the Python unit tests
+
+## Running The GUI
+
+Install the Python dependency:
+
+```powershell
+pip install -r requirements.txt
+```
+
+Run the app:
+
+```powershell
+python launch.pyw
+```
+
+Or install the package and use the entrypoint:
+
+```powershell
+pip install -e .
+masscan-windows
+```
+
+## Notes
+
+- `ndjson` is the best output format for the desktop app because it supports live table updates.
+- Other output formats still work, but the live results table is optimized for `ndjson`.
+- The app saves generated scan outputs under `runs/` and saved GUI profiles under `profiles/` by default.
+- Real packet capture/transmit on Windows still requires Npcap or WinPcap at runtime. The backend can build and self-test without it, but live scans will need `Packet.dll`/`wpcap.dll` available.

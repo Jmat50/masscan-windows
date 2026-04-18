@@ -1,0 +1,3 @@
+{"timestamp_utc": "2026-04-08T04:48:19.343510+00:00", "level": "info", "event": "backend_detected", "message": "Masscan backend auto-detected.", "data": {"executable": "C:\\VIsual Studio\\masscan-windows\\upstream-reference\\bin\\masscan.exe"}}
+{"timestamp_utc": "2026-04-08T04:48:19.377409+00:00", "level": "info", "event": "refresh_adapters_completed", "message": "Adapter list refreshed.", "data": {"adapter_count": 9}}
+{"timestamp_utc": "2026-04-08T04:48:19.378183+00:00", "level": "info", "event": "app_started", "message": "Application UI initialized.", "data": {"install_dir": "C:\\VIsual Studio\\masscan-windows", "user_data_dir": "C:\\VIsual Studio\\masscan-windows", "logs_dir": "C:\\VIsual Studio\\masscan-windows\\logs"}}

@@ -1,0 +1,2 @@
+[console_scripts]
+masscan-windows = masscan_windows.app:main
